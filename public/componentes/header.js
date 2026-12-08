@@ -6,6 +6,9 @@ import { getUser, clearSession } from '/js/auth-state.js';
 import { api } from '/js/api.js';
 import { escapeHtml } from '/js/ui.js';
 
+const headerCleanups = new WeakMap();
+const cartRequestIds = new WeakMap();
+
 const LINKS = {
   base: [
     { href: '/', label: 'Início' },
@@ -31,19 +34,28 @@ function isActive(href) {
 }
 
 function linkHTML({ href, label, primary }) {
-  if (primary) return `<a class="btn btn-primary" href="${href}">${label}</a>`;
+  if (primary) {
+    return `<a class="btn btn-primary" href="${href}"${isActive(href) ? ' aria-current="page"' : ''}>${label}</a>`;
+  }
   return `<a href="${href}"${isActive(href) ? ' aria-current="page"' : ''}>${label}</a>`;
 }
 
 export function renderHeader(target = document.getElementById('app-header')) {
   if (!target) return;
+  headerCleanups.get(target)?.();
+
   const user = getUser();
-  const role = user?.role || 'visitante';
+  const role = user?.role === 'cliente' || user?.role === 'lojista'
+    ? user.role
+    : 'visitante';
   const showCart = role !== 'lojista';
+  const firstName = typeof user?.name === 'string'
+    ? user.name.trim().split(/\s+/)[0]
+    : '';
 
   const links = [...LINKS.base, ...LINKS[role]].map(linkHTML).join('');
-  const userArea = user
-    ? `<span class="nav-user">Olá, ${escapeHtml(user.name.split(' ')[0])}</span>
+  const userArea = role !== 'visitante'
+    ? `${firstName ? `<span class="nav-user">Olá, ${escapeHtml(firstName)}</span>` : ''}
        <button type="button" data-logout>Sair</button>`
     : '';
 
@@ -67,10 +79,22 @@ export function renderHeader(target = document.getElementById('app-header')) {
 
   const nav = target.querySelector('#site-nav');
   const toggle = target.querySelector('.nav-toggle');
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+
+  const setMenuOpen = (open, returnFocus = false) => {
+    nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (returnFocus) toggle.focus();
+  };
+
+  toggle.addEventListener('click', () => {
+    setMenuOpen(!nav.classList.contains('open'));
+  });
+
+  nav.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      setMenuOpen(false);
+    }
   });
 
   target.querySelector('[data-logout]')?.addEventListener('click', () => {
@@ -78,22 +102,65 @@ export function renderHeader(target = document.getElementById('app-header')) {
     location.href = '/';
   });
 
-  if (showCart && user) {
-    updateCartCount(target);
-    window.addEventListener('cart:updated', () => updateCartCount(target));
+  const onDocumentClick = (event) => {
+    if (!target.contains(event.target)) setMenuOpen(false);
+  };
+  const onDocumentKeydown = (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenuOpen(false, true);
+    }
+  };
+  const onAuthChanged = () => renderHeader(target);
+  const onCartUpdated = () => updateCartCount(target);
+
+  document.addEventListener('click', onDocumentClick);
+  document.addEventListener('keydown', onDocumentKeydown);
+  window.addEventListener('auth:changed', onAuthChanged);
+
+  if (role === 'cliente') {
+    void updateCartCount(target);
+    window.addEventListener('cart:updated', onCartUpdated);
   }
+
+  headerCleanups.set(target, () => {
+    document.removeEventListener('click', onDocumentClick);
+    document.removeEventListener('keydown', onDocumentKeydown);
+    window.removeEventListener('auth:changed', onAuthChanged);
+    window.removeEventListener('cart:updated', onCartUpdated);
+  });
 }
 
-// Conta os itens do carrinho. Se o Módulo 4 ainda não existe, ignora o erro.
 async function updateCartCount(target) {
   const badge = target.querySelector('.cart-count');
   if (!badge) return;
+  const cartLink = badge.closest('.cart-link');
+  const requestId = (cartRequestIds.get(target) || 0) + 1;
+  cartRequestIds.set(target, requestId);
+
   try {
     const { data } = await api.get('/cart');
+    if (!Array.isArray(data) || data.some((item) =>
+      !item || !Number.isSafeInteger(item.quantity) || item.quantity < 1
+    )) {
+      throw new TypeError('A resposta do carrinho está em um formato inválido.');
+    }
+
     const total = data.reduce((sum, item) => sum + item.quantity, 0);
-    badge.textContent = total;
+    if (!Number.isSafeInteger(total)) {
+      throw new RangeError('A quantidade total de itens do carrinho é inválida.');
+    }
+
+    if (!target.contains(badge) || cartRequestIds.get(target) !== requestId) return;
+    badge.textContent = String(total);
     badge.hidden = total === 0;
-  } catch {
+    cartLink?.setAttribute(
+      'aria-label',
+      total === 0 ? 'Carrinho' : `Carrinho, ${total} ${total === 1 ? 'item' : 'itens'}`
+    );
+  } catch (error) {
+    if (!target.contains(badge) || cartRequestIds.get(target) !== requestId) return;
     badge.hidden = true;
+    cartLink?.setAttribute('aria-label', 'Carrinho');
+    console.error('Não foi possível atualizar o contador do carrinho.', error);
   }
 }
