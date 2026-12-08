@@ -132,7 +132,7 @@ Você não depende de ninguém. Os módulos 4, 5, 6 e 7 dependem de você: **ent
 **Label:** `modulo-2`
 
 ````markdown
-**Responsável:** @GD-Finn  
+**Responsável:** @joel457-debug  
 **Branch:** `feature/modulo-2-catalogo`  
 **Dificuldade:** ⭐⭐  
 **Depende de:** Núcleo (nenhuma)

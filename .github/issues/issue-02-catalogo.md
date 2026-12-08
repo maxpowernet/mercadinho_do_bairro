@@ -1,6 +1,6 @@
 # [Módulo 2] Catálogo
 
-**Responsável:** @GD-Finn  
+**Responsável:** @joel457-debug  
 **Branch:** `feature/modulo-2-catalogo`  
 **Dificuldade:** ⭐⭐  
 **Depende de:** Núcleo (nenhuma)
