@@ -466,7 +466,7 @@ Os produtos você tira do seed (`rita@exemplo.com` / `123456` é lojista). Os pe
 **Label:** `modulo-7`
 
 ````markdown
-**Responsável:** @maxpowernet  
+**Responsável:** @PyroShyv  
 **Branch:** `feature/modulo-7-avaliacoes`  
 **Dificuldade:** ⭐⭐  
 **Depende de:** 1 (login) · 3 (onde os componentes serão usados)

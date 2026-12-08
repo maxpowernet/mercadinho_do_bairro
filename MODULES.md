@@ -12,7 +12,7 @@ Cada módulo é de **um(a) aluno(a)**, com pasta própria. A ordem abaixo é de 
 | 4 | Carrinho | @WeberMatheus | ⭐⭐⭐ | 1 (login), 3 (botão adicionar) | `feature/modulo-4-carrinho` | ⬜ A fazer |
 | 5 | Checkout e pedidos | @eduardafagundes25 | ⭐⭐⭐⭐ | 1, 4 | `feature/modulo-5-pedidos` | ⬜ A fazer |
 | 6 | Painel do lojista | @mateussilvafarias67-ui | ⭐⭐⭐⭐ | 1, 5 (pedidos) | `feature/modulo-6-lojista` | ⬜ A fazer |
-| 7 | Avaliações e favoritos | @maxpowernet | ⭐⭐ | 1, 3 | `feature/modulo-7-avaliacoes` | ⬜ A fazer |
+| 7 | Avaliações e favoritos | @PyroShyv (Wendell Alves Marques) | ⭐⭐ | 1, 3 | `feature/modulo-7-avaliacoes` | ⬜ A fazer |
 | 8 | Home e navegação | @viniciusalvez14carvalho-collab (Vinícius Alves) | ⭐⭐ | núcleo | `feature/modulo-8-home` | ⬜ A fazer |
 
 **Legenda de status:** ⬜ A fazer · 🟡 Em andamento · 🔵 Em review · ✅ Mergeado
