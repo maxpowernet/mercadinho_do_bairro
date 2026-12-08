@@ -1,31 +1,194 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Início · Mercadinho do Bairro</title>
+
+  <title>Mercadinho do Bairro | Produtos perto de você</title>
+
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/componentes/home.css">
 </head>
+
 <body>
+
   <div id="app-header"></div>
-  <main class="container page">
-    <section class="hero">
-      <h1>O que o seu bairro tem de bom, em um só lugar.</h1>
-      <p>Compre pão quentinho, frutas fresquinhas e artesanato direto de quem faz, a poucos quarteirões de você.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/catalogo/">Ver produtos</a>
-        <a class="btn btn-outline" href="/auth/cadastro.html">Vender no Mercadinho</a>
+
+  <main class="container page home-page">
+
+    <!-- HERO -->
+    <section class="hero home-hero">
+      <div class="home-hero-copy">
+
+        <span class="badge badge-success">
+          Valorize o comércio local
+        </span>
+
+        <h1>
+          O melhor do seu bairro, pertinho de você!
+        </h1>
+
+        <p>
+          Encontre produtos fresquinhos, conheça comerciantes
+          e compre diretamente das lojas da sua região.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/catalogo/" class="btn btn-primary">
+            Explorar produtos
+          </a>
+
+          <a href="/auth/cadastro.html" class="btn btn-outline">
+            Quero vender
+          </a>
+        </div>
+
+      </div>
+
+      <div class="home-hero-art" aria-hidden="true">
+        <span>🥖</span>
+        <span>🥬</span>
+        <span>🍊</span>
+        <span>🧺</span>
       </div>
     </section>
-    <p class="text-muted">Módulo 8: aqui entram as categorias, os produtos em destaque (<code>GET /api/featured</code>) e o "como funciona".</p>
+
+    <!-- CATEGORIAS -->
+    <section class="home-section" aria-labelledby="categories-title">
+
+      <div class="home-section-heading">
+        <div>
+          <h2 id="categories-title">Explore nossas categorias</h2>
+          <p class="text-muted">
+            Encontre exatamente o que você procura.
+          </p>
+        </div>
+      </div>
+
+      <div class="category-grid">
+
+        <a href="/catalogo/?category=padaria" class="category-card">
+          <span aria-hidden="true">🥖</span>
+          <h3>Padaria</h3>
+          <p>Pães e doces</p>
+        </a>
+
+        <a href="/catalogo/?category=hortifruti" class="category-card">
+          <span aria-hidden="true">🥬</span>
+          <h3>Hortifrúti</h3>
+          <p>Frutas e verduras</p>
+        </a>
+
+        <a href="/catalogo/?category=mercearia" class="category-card">
+          <span aria-hidden="true">🛒</span>
+          <h3>Mercearia</h3>
+          <p>Produtos do dia a dia</p>
+        </a>
+
+        <a href="/catalogo/?category=bebidas" class="category-card">
+          <span aria-hidden="true">🧃</span>
+          <h3>Bebidas</h3>
+          <p>Para todos os momentos</p>
+        </a>
+
+        <a href="/catalogo/?category=artesanato" class="category-card">
+          <span aria-hidden="true">🏺</span>
+          <h3>Artesanato</h3>
+          <p>Feito à mão</p>
+        </a>
+
+        <a href="/catalogo/?category=outros" class="category-card">
+          <span aria-hidden="true">✨</span>
+          <h3>Outros</h3>
+          <p>Descubra novidades</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section class="home-section" aria-labelledby="featured-title">
+
+      <div class="home-section-heading">
+        <div>
+          <h2 id="featured-title">Destaques do bairro</h2>
+          <p class="text-muted">
+            Conheça alguns produtos das nossas lojas.
+          </p>
+        </div>
+
+        <a href="/catalogo/" class="featured-link">
+          Ver todos →
+        </a>
+      </div>
+
+      <div
+        id="featured-products"
+        class="state"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Carregando produtos...</p>
+      </div>
+
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="home-section how-section" aria-labelledby="how-title">
+
+      <div class="home-section-heading">
+        <div>
+          <h2 id="how-title">Como funciona?</h2>
+          <p class="text-muted">
+            Comprar no comércio local ficou muito mais fácil.
+          </p>
+        </div>
+      </div>
+
+      <div class="how-grid">
+
+        <article class="card how-card">
+          <span aria-hidden="true">🔎</span>
+          <h3>1. Encontre</h3>
+          <p>
+            Explore produtos e descubra lojas perto de você.
+          </p>
+        </article>
+
+        <article class="card how-card">
+          <span aria-hidden="true">🛍️</span>
+          <h3>2. Escolha</h3>
+          <p>
+            Adicione seus produtos favoritos ao carrinho.
+          </p>
+        </article>
+
+        <article class="card how-card">
+          <span aria-hidden="true">💚</span>
+          <h3>3. Valorize</h3>
+          <p>
+            Faça seu pedido e fortaleça os comerciantes locais.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
   </main>
+
   <div id="app-footer"></div>
+
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
+    import '/componentes/home.js';
+
     mountLayout();
   </script>
+
 </body>
 </html>
