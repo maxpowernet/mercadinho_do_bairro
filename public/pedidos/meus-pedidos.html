@@ -8,21 +8,21 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/pedidos/pedidos.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
     <h1>Meus pedidos</h1>
-    <div class="card state">
-      <p><b>Módulo 5 · Checkout e pedidos</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <section data-page="history" id="order-history" aria-live="polite">
+      <div class="state"><div class="spinner" aria-hidden="true"></div><p>Carregando seus pedidos...</p></div>
+    </section>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/pedidos/pedidos.js"></script>
 </body>
 </html>
