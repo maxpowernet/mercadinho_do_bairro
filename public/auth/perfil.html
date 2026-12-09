@@ -8,21 +8,21 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/auth/auth.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
-    <h1>Meu perfil</h1>
-    <div class="card state">
-      <p><b>Módulo 1 · Autenticação</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <section class="card auth-card">
+      <h1>Meu perfil</h1>
+      <div id="conteudo" class="state"></div>
+    </section>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/auth/perfil.js"></script>
 </body>
 </html>
