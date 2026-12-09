@@ -4,7 +4,7 @@
   "description": "Marketplace local: projeto colaborativo do curso de Desenvolvimento Web",
   "scripts": {
     "dev": "node --watch server/index.js",
-    "start": "node server/index.js",
+    "start": "node server/start.js",
     "seed": "node server/seed.js"
   },
   "private": true,

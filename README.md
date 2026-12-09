@@ -94,3 +94,11 @@ As Issues de cada módulo estão em [`ISSUES.md`](ISSUES.md) (para colar) e em `
 | `DESIGN.md` | Identidade visual e componentes |
 | `CONTRIBUTING.md` | Fluxo de Git, commits e Pull Requests |
 | `MODULES.md` | Os 8 módulos, donos, dependências e status |
+
+## Publicar no Railway
+1. Conecte o repositório em <https://railway.com/new> (o `npm start` já cuida de tudo).
+2. Em **Volumes**, crie um volume com *Mount path* `/app/data` (é onde fica o banco SQLite; sem ele os dados somem a cada deploy).
+3. Em **Variables**, defina `JWT_SECRET` com um texto longo e aleatório. Não defina `PORT`.
+4. Em **Settings → Networking**, clique em *Generate Domain*.
+
+No primeiro deploy o banco está vazio, então o `npm start` carrega os dados de exemplo automaticamente (só uma vez). Os deploys seguintes mantêm os dados do volume.
