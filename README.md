@@ -72,7 +72,7 @@ npm run seed             # cria o banco com dados de exemplo
 npm run dev              # http://localhost:3000
 ```
 
-Logins de teste (senha `123456`): `rita@exemplo.com` (lojista) e `marcos@exemplo.com` (cliente).
+Logins de teste (senha `123456`): `logista@exemplo.com` (lojista) e `cliente@exemplo.com` (cliente).
 
 > **`npm install` pedindo Visual Studio / erro `gyp`?** Confirme que o arquivo `.npmrc` existe na pasta (ele já vem no repositório) e rode de novo.
 

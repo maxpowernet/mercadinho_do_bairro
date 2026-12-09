@@ -24,10 +24,10 @@ const addUser = db.prepare('INSERT INTO users (name, email, password_hash, role)
 const user = (name, email, role) => addUser.run(name, email, hash, role).lastInsertRowid;
 
 // Nome do lojista = nome da loja
-const rita = user('Padaria da Rita', 'rita@exemplo.com', 'lojista');
+const rita = user('Padaria da Rita', 'logista@exemplo.com', 'lojista');
 const joao = user('Hortifruti do João', 'joao@exemplo.com', 'lojista');
 const marta = user('Ateliê da Marta', 'marta@exemplo.com', 'lojista');
-const marcos = user('Marcos Lima', 'marcos@exemplo.com', 'cliente');
+const marcos = user('Marcos Lima', 'cliente@exemplo.com', 'cliente');
 const ana = user('Ana Paula', 'ana@exemplo.com', 'cliente');
 
 // ---------- Produtos (preço em CENTAVOS) ----------
@@ -86,4 +86,4 @@ for (const i of items) addItem.run(orderId, i.id, i.seller, i.qty, i.price);
 
 console.log('Banco recriado com dados de exemplo.');
 console.log(`  ${CATEGORIES.length} categorias, 5 usuários, 14 produtos, 6 avaliações, 1 pedido.`);
-console.log('  Logins (senha 123456): rita@exemplo.com (lojista) · marcos@exemplo.com (cliente)');
+console.log('  Logins (senha 123456): logista@exemplo.com (lojista) · cliente@exemplo.com (cliente)');
