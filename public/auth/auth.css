@@ -16,3 +16,15 @@
 .auth-role small { display: block; color: var(--color-text-muted, #6B5B4D); }
 .auth-readonly { color: var(--color-text-muted, #6B5B4D); margin: 0 0 var(--space-4, 1rem); }
 .auth-actions { display: grid; gap: .75rem; margin-top: var(--space-4, 1rem); }
+
+/* Contas de teste na tela de login */
+.auth-demo { margin-top: 0; }
+.auth-demo h2 { font-size: 1.125rem; margin: 0 0 var(--space-1, .25rem); }
+.auth-demo-list { display: grid; gap: .75rem; margin-top: var(--space-3, .75rem); }
+.auth-demo-item {
+  display: grid; gap: .125rem; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: .75rem 1rem; background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #E7D5C3); border-radius: var(--radius-sm, 8px);
+}
+.auth-demo-item:hover, .auth-demo-item:focus-visible { border-color: var(--color-primary-500); background: var(--color-primary-50); outline: none; }
+.auth-demo-item small { color: var(--color-text-muted, #6B5B4D); }

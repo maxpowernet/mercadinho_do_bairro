@@ -30,6 +30,23 @@
       </form>
       <p class="auth-alt">Ainda não tem conta? <a href="/auth/cadastro.html">Criar conta</a></p>
     </section>
+
+    <section class="card auth-card auth-demo" aria-labelledby="demo-titulo">
+      <h2 id="demo-titulo">Contas de teste</h2>
+      <p class="text-muted">Escolha uma conta para preencher o formulário (senha de todas: <b>123456</b>).</p>
+      <div class="auth-demo-list">
+        <button type="button" class="auth-demo-item" data-email="cliente@exemplo.com" data-password="123456">
+          <b>Cliente</b>
+          <span>cliente@exemplo.com</span>
+          <small>Compra, favorita e avalia produtos</small>
+        </button>
+        <button type="button" class="auth-demo-item" data-email="logista@exemplo.com" data-password="123456">
+          <b>Lojista</b>
+          <span>logista@exemplo.com</span>
+          <small>Gerencia produtos e pedidos recebidos</small>
+        </button>
+      </div>
+    </section>
   </main>
   <div id="app-footer"></div>
   <script type="module">
