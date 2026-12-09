@@ -8,21 +8,49 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/auth/auth.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
-    <h1>Criar conta</h1>
-    <div class="card state">
-      <p><b>Módulo 1 · Autenticação</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <section class="card auth-card">
+      <h1>Criar conta</h1>
+      <p class="text-muted">Leva menos de um minuto.</p>
+      <div class="alert alert-error" id="erro" role="alert" hidden></div>
+      <form id="form-cadastro" novalidate>
+        <div class="field">
+          <label for="name">Nome</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Senha (mínimo 6 caracteres)</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="field">
+          <label for="confirm">Repita a senha</label>
+          <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+        </div>
+        <fieldset class="auth-roles">
+          <legend>Tipo de conta</legend>
+          <label class="auth-role"><input type="radio" name="role" value="cliente" checked>
+            <span><b>Cliente</b><small>Quero comprar produtos do bairro</small></span></label>
+          <label class="auth-role"><input type="radio" name="role" value="lojista">
+            <span><b>Lojista</b><small>Quero vender os meus produtos</small></span></label>
+        </fieldset>
+        <button class="btn btn-primary" type="submit" id="enviar">Criar conta</button>
+      </form>
+      <p class="auth-alt">Já tem conta? <a href="/auth/login.html">Entrar</a></p>
+    </section>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/auth/cadastro.js"></script>
 </body>
 </html>

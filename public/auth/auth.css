@@ -1,0 +1,18 @@
+/* Módulo 1 · estilos das telas de autenticação (só o que o design system não cobre) */
+.auth-card { max-width: 440px; margin: var(--space-8, 2rem) auto; }
+.auth-card h1 { margin-bottom: var(--space-1, .25rem); }
+.auth-card form { margin-top: var(--space-4, 1rem); }
+.auth-card [hidden] { display: none !important; }
+.auth-card .btn { width: 100%; }
+.auth-alt { margin-top: var(--space-4, 1rem); text-align: center; }
+.auth-roles { border: 0; padding: 0; margin: 0 0 var(--space-4, 1rem); }
+.auth-roles legend { font-weight: 600; padding: 0; margin-bottom: var(--space-1, .25rem); }
+.auth-role {
+  display: flex; gap: .75rem; align-items: flex-start; cursor: pointer;
+  padding: .75rem 1rem; margin-top: .5rem;
+  border: 1px solid var(--color-border, #E7D5C3); border-radius: var(--radius-sm, 8px);
+}
+.auth-role:has(input:checked) { border-color: var(--color-primary-500); background: var(--color-primary-50); }
+.auth-role small { display: block; color: var(--color-text-muted, #6B5B4D); }
+.auth-readonly { color: var(--color-text-muted, #6B5B4D); margin: 0 0 var(--space-4, 1rem); }
+.auth-actions { display: grid; gap: .75rem; margin-top: var(--space-4, 1rem); }
