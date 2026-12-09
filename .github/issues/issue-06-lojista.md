@@ -47,7 +47,7 @@ Dar ao comerciante (a Dona Rita) as ferramentas para gerir seus produtos, seu es
 - Reaproveite `.field`, `.input`, `.btn` e `.badge` do design system.
 
 ## Mocks e integração
-Os produtos você tira do seed (`rita@exemplo.com` / `123456` é lojista). Os pedidos dependem do Módulo 5: o seed já traz **1 pedido de exemplo**, então dá para começar.
+Os produtos você tira do seed (`logista@exemplo.com` / `123456` é lojista). Os pedidos dependem do Módulo 5: o seed já traz **1 pedido de exemplo**, então dá para começar.
 
 ## Desafio extra (opcional)
 - [ ] Alerta de estoque baixo no painel e resumo de vendas do dia.

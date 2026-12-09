@@ -190,8 +190,8 @@ O `seed.js` cria usuários, produtos, pedidos e avaliações de exemplo. Logins 
 
 | E-mail | Senha | Papel |
 |---|---|---|
-| `rita@exemplo.com` | `123456` | lojista |
-| `marcos@exemplo.com` | `123456` | cliente |
+| `logista@exemplo.com` | `123456` | lojista |
+| `cliente@exemplo.com` | `123456` | cliente |
 
 Se o endpoint de outro módulo ainda não existe, use um mock local em `public/<seu-modulo>/mock.js` e troque pelo `api.js` na integração.
 
@@ -234,7 +234,7 @@ Todas as respostas vêm em `{ "data": ... }`. Dinheiro em centavos. Datas como t
 
 ```jsonc
 // user (login, register, /auth/me)
-{ "id": 4, "name": "Marcos Lima", "email": "marcos@exemplo.com", "role": "cliente" }
+{ "id": 4, "name": "Marcos Lima", "email": "cliente@exemplo.com", "role": "cliente" }
 // login e register retornam: { "token": "...", "user": { ... } }
 
 // produto (lista): catálogo, favoritos, destaques

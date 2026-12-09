@@ -18,7 +18,7 @@ npm install
 npm run seed
 npm run dev     # http://localhost:3000  (veja o exemplo em /exemplo/)
 ```
-Logins de teste (senha `123456`): `rita@exemplo.com` (lojista) · `marcos@exemplo.com` (cliente)
+Logins de teste (senha `123456`): `logista@exemplo.com` (lojista) · `cliente@exemplo.com` (cliente)
 
 ## Regras de ouro
 1. Edite **só a pasta do seu módulo**.

@@ -30,7 +30,7 @@ npm install
 npm run seed
 npm run dev     # http://localhost:3000  (veja o exemplo em /exemplo/)
 ```
-Logins de teste (senha `123456`): `rita@exemplo.com` (lojista) · `marcos@exemplo.com` (cliente)
+Logins de teste (senha `123456`): `logista@exemplo.com` (lojista) · `cliente@exemplo.com` (cliente)
 
 ## Regras de ouro
 1. Edite **só a pasta do seu módulo**.
@@ -108,7 +108,7 @@ Permitir que visitantes criem conta, entrem, saiam e editem o perfil. Todos os o
 - Outros módulos redirecionam para `/auth/login.html?next=<página>`. Se puder, volte para `next` após o login.
 
 ## Mocks e integração
-Você não depende de ninguém. Os módulos 4, 5, 6 e 7 dependem de você: **entregue o login funcionando primeiro** (use o usuário `marcos@exemplo.com` / `123456` do seed para testar rotas protegidas enquanto isso).
+Você não depende de ninguém. Os módulos 4, 5, 6 e 7 dependem de você: **entregue o login funcionando primeiro** (use o usuário `cliente@exemplo.com` / `123456` do seed para testar rotas protegidas enquanto isso).
 
 ## Desafio extra (opcional)
 - [ ] Botão de mostrar/ocultar senha e indicador de força da senha.
@@ -442,7 +442,7 @@ Dar ao comerciante (a Dona Rita) as ferramentas para gerir seus produtos, seu es
 - Reaproveite `.field`, `.input`, `.btn` e `.badge` do design system.
 
 ## Mocks e integração
-Os produtos você tira do seed (`rita@exemplo.com` / `123456` é lojista). Os pedidos dependem do Módulo 5: o seed já traz **1 pedido de exemplo**, então dá para começar.
+Os produtos você tira do seed (`logista@exemplo.com` / `123456` é lojista). Os pedidos dependem do Módulo 5: o seed já traz **1 pedido de exemplo**, então dá para começar.
 
 ## Desafio extra (opcional)
 - [ ] Alerta de estoque baixo no painel e resumo de vendas do dia.

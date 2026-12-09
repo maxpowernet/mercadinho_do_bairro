@@ -46,7 +46,7 @@ Permitir que visitantes criem conta, entrem, saiam e editem o perfil. Todos os o
 - Outros módulos redirecionam para `/auth/login.html?next=<página>`. Se puder, volte para `next` após o login.
 
 ## Mocks e integração
-Você não depende de ninguém. Os módulos 4, 5, 6 e 7 dependem de você: **entregue o login funcionando primeiro** (use o usuário `marcos@exemplo.com` / `123456` do seed para testar rotas protegidas enquanto isso).
+Você não depende de ninguém. Os módulos 4, 5, 6 e 7 dependem de você: **entregue o login funcionando primeiro** (use o usuário `cliente@exemplo.com` / `123456` do seed para testar rotas protegidas enquanto isso).
 
 ## Desafio extra (opcional)
 - [ ] Botão de mostrar/ocultar senha e indicador de força da senha.
