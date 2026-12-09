@@ -132,7 +132,7 @@ Você não depende de ninguém. Os módulos 4, 5, 6 e 7 dependem de você: **ent
 **Label:** `modulo-2`
 
 ````markdown
-**Responsável:** @GD-Finn  
+**Responsável:** @joel457-debug  
 **Branch:** `feature/modulo-2-catalogo`  
 **Dificuldade:** ⭐⭐  
 **Depende de:** Núcleo (nenhuma)
@@ -466,7 +466,7 @@ Os produtos você tira do seed (`rita@exemplo.com` / `123456` é lojista). Os pe
 **Label:** `modulo-7`
 
 ````markdown
-**Responsável:** @maxpowernet  
+**Responsável:** @PyroShyv  
 **Branch:** `feature/modulo-7-avaliacoes`  
 **Dificuldade:** ⭐⭐  
 **Depende de:** 1 (login) · 3 (onde os componentes serão usados)

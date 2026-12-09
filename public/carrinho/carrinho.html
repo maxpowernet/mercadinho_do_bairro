@@ -1,28 +1,99 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Meu carrinho · Mercadinho do Bairro</title>
+
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/carrinho/carrinho.css">
 </head>
+
 <body>
+
   <div id="app-header"></div>
-  <main class="container page">
-    <h1>Meu carrinho</h1>
-    <div class="card state">
-      <p><b>Módulo 4 · Carrinho</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
+
+  <main class="container page cart-page">
+
+    <header class="cart-header">
+      <div>
+        <h1>Meu carrinho</h1>
+        <p class="text-muted">
+          Confira seus produtos antes de continuar.
+        </p>
+      </div>
+
+      <a href="/catalogo/" class="btn btn-outline">
+        Continuar comprando
+      </a>
+    </header>
+
+    <!-- Mensagens de carregamento, erro e carrinho vazio -->
+    <section
+      id="cart-state"
+      class="card state"
+      aria-live="polite"
+    >
+      <p>Carregando seu carrinho...</p>
+    </section>
+
+    <!-- Conteúdo do carrinho -->
+    <div id="cart-content" class="cart-layout" hidden>
+
+      <section class="cart-products">
+
+        <h2>Seus produtos</h2>
+
+        <div id="cart-items" class="cart-items">
+          <!-- Os produtos serão inseridos pelo JavaScript -->
+        </div>
+
+      </section>
+
+      <!-- Resumo da compra -->
+      <aside class="card cart-summary">
+
+        <h2>Resumo do pedido</h2>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">R$ 0,00</strong>
+        </div>
+
+        <div class="summary-line summary-total">
+          <span>Total</span>
+          <strong id="cart-total">R$ 0,00</strong>
+        </div>
+
+        <p class="text-muted">
+          Os valores são calculados com base nos produtos
+          e quantidades do seu carrinho.
+        </p>
+
+        <a href="/catalogo/" class="btn btn-primary cart-continue">
+          Continuar comprando
+        </a>
+
+      </aside>
+
     </div>
+
   </main>
+
   <div id="app-footer"></div>
+
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
+
     mountLayout();
   </script>
+
+  <script type="module" src="/carrinho/carrinho.js"></script>
+
 </body>
 </html>

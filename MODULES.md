@@ -7,12 +7,12 @@ Cada módulo é de **um(a) aluno(a)**, com pasta própria. A ordem abaixo é de 
 | # | Módulo | Responsável | Dificuldade | Depende de | Branch | Status |
 |---|---|---|---|---|---|---|
 | 1 | Autenticação | @TalkyK (Weverton Nunes) | ⭐⭐⭐ | núcleo | `feature/modulo-1-autenticacao` | ⬜ A fazer |
-| 2 | Catálogo | @GD-Finn | ⭐⭐ | núcleo | `feature/modulo-2-catalogo` | ⬜ A fazer |
+| 2 | Catálogo | @joel457-debug | ⭐⭐ | núcleo | `feature/modulo-2-catalogo` | ⬜ A fazer |
 | 3 | Página do produto | @99pedro19 | ⭐⭐ | 2 (link), 7 (avaliações, leitura) | `feature/modulo-3-produto` | ⬜ A fazer |
 | 4 | Carrinho | @WeberMatheus | ⭐⭐⭐ | 1 (login), 3 (botão adicionar) | `feature/modulo-4-carrinho` | ⬜ A fazer |
 | 5 | Checkout e pedidos | @eduardafagundes25 | ⭐⭐⭐⭐ | 1, 4 | `feature/modulo-5-pedidos` | ⬜ A fazer |
 | 6 | Painel do lojista | @mateussilvafarias67-ui | ⭐⭐⭐⭐ | 1, 5 (pedidos) | `feature/modulo-6-lojista` | ⬜ A fazer |
-| 7 | Avaliações e favoritos | @maxpowernet | ⭐⭐ | 1, 3 | `feature/modulo-7-avaliacoes` | 🟡 Em andamento |
+| 7 | Avaliações e favoritos | @PyroShyv (Wendell Alves Marques) | ⭐⭐ | 1, 3 | `feature/modulo-7-avaliacoes` | ⬜ A fazer |
 | 8 | Home e navegação | @viniciusalvez14carvalho-collab (Vinícius Alves) | ⭐⭐ | núcleo | `feature/modulo-8-home` | ⬜ A fazer |
 
 **Legenda de status:** ⬜ A fazer · 🟡 Em andamento · 🔵 Em review · ✅ Mergeado

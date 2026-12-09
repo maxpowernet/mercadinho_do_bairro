@@ -8,21 +8,46 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/pedidos/pedidos.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
     <h1>Finalizar pedido</h1>
-    <div class="card state">
-      <p><b>Módulo 5 · Checkout e pedidos</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <p class="text-muted">Confira seus produtos e informe os dados de entrega.</p>
+    <section class="checkout-layout" data-page="checkout">
+      <div>
+        <h2>Produtos</h2>
+        <div id="checkout-items" class="order-items" aria-live="polite">
+          <div class="state"><div class="spinner" aria-hidden="true"></div><p>Carregando carrinho...</p></div>
+        </div>
+      </div>
+      <form id="checkout-form" class="card checkout-form" hidden>
+        <h2>Entrega e pagamento</h2>
+        <label class="field">
+          <span>Endereço de entrega</span>
+          <textarea class="input" name="address" required minlength="8" rows="3" autocomplete="street-address"></textarea>
+        </label>
+        <label class="field">
+          <span>Forma de pagamento</span>
+          <select class="input" name="payment_method" required>
+            <option value="pix">PIX</option>
+            <option value="cartao">Cartão</option>
+            <option value="dinheiro">Dinheiro</option>
+          </select>
+        </label>
+        <div class="order-total"><span>Total</span><strong id="checkout-total">R$ 0,00</strong></div>
+        <p id="checkout-error" class="alert alert-error" role="alert" hidden></p>
+        <button id="checkout-submit" class="btn btn-primary checkout-submit" type="submit">Finalizar pedido</button>
+        <p class="text-muted payment-note">O pagamento é simulado e não será cobrado.</p>
+      </form>
+    </section>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/pedidos/pedidos.js"></script>
 </body>
 </html>

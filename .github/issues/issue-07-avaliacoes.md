@@ -1,6 +1,6 @@
 # [Módulo 7] Avaliações e favoritos
 
-**Responsável:** @maxpowernet  
+**Responsável:** @PyroShyv  
 **Branch:** `feature/modulo-7-avaliacoes`  
 **Dificuldade:** ⭐⭐  
 **Depende de:** 1 (login) · 3 (onde os componentes serão usados)
