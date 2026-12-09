@@ -28,3 +28,13 @@ form.addEventListener('submit', async (event) => {
     botao.textContent = 'Entrar';
   }
 });
+
+// Contas de teste: clicar preenche o formulário (e foca no botão Entrar)
+document.querySelectorAll('.auth-demo-item').forEach((item) => {
+  item.addEventListener('click', () => {
+    form.email.value = item.dataset.email;
+    form.password.value = item.dataset.password;
+    hideError(erro);
+    botao.focus();
+  });
+});
