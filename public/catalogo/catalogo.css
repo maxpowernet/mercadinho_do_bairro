@@ -1,0 +1,13 @@
+/* MÓDULO 2 · Catálogo */
+.catalog-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.catalog-filters .field { margin-bottom: 0; }
+@media (min-width: 768px) {
+  .catalog-filters { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
+}
+.price-range { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.catalog-count { color: var(--color-text-muted); margin: 0 0 var(--space-4); }

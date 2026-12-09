@@ -8,21 +8,43 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/catalogo/catalogo.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
     <h1>Catálogo</h1>
-    <div class="card state">
-      <p><b>Módulo 2 · Catálogo</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+
+    <form class="catalog-filters" id="filtros" role="search" autocomplete="off">
+      <div class="field">
+        <label for="busca">Buscar produto</label>
+        <input class="input" id="busca" type="search" placeholder="Ex.: pão, tomate, café">
+      </div>
+      <div class="field">
+        <label for="categoria">Categoria</label>
+        <select class="input" id="categoria">
+          <option value="">Todas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ordem">Ordenar por</label>
+        <select class="input" id="ordem">
+          <option value="recent">Mais recentes</option>
+          <option value="price_asc">Menor preço</option>
+          <option value="price_desc">Maior preço</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline" id="limpar">Limpar filtros</button>
+    </form>
+
+    <p class="catalog-count" id="contagem" aria-live="polite"></p>
+    <div id="lista" class="state"></div>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/catalogo/catalogo.js"></script>
 </body>
 </html>
