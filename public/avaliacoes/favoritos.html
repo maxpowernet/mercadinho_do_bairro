@@ -8,21 +8,15 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/avaliacoes/avaliacoes.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
-    <h1>Meus favoritos</h1>
-    <div class="card state">
-      <p><b>Módulo 7 · Avaliações e favoritos</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <h1 id="titulo" tabindex="-1">Meus favoritos</h1>
+    <div id="favoritos"></div>
   </main>
   <div id="app-footer"></div>
-  <script type="module">
-    import { mountLayout } from '/componentes/layout.js';
-    mountLayout();
-  </script>
+  <script type="module" src="/avaliacoes/favoritos.js"></script>
 </body>
 </html>
