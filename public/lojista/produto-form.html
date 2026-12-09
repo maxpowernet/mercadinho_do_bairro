@@ -3,26 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastrar produto · Mercadinho do Bairro</title>
+  <title>Produto · Mercadinho do Bairro</title>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/lojista/lojista.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
-    <h1>Cadastrar produto</h1>
-    <div class="card state">
-      <p><b>Módulo 6 · Painel do lojista</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <nav class="seller-nav" aria-label="Painel do lojista">
+      <a href="/lojista/painel.html" aria-current="page">Meus produtos</a>
+      <a href="/lojista/pedidos.html">Pedidos recebidos</a>
+    </nav>
+    <h1 id="titulo">Cadastrar produto</h1>
+    <div id="estado"></div>
+    <form id="form" class="card seller-form" novalidate hidden>
+      <div id="erro" class="alert alert-error" role="alert" hidden></div>
+      <div class="field">
+        <label for="name">Nome</label>
+        <input class="input" id="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="description">Descrição</label>
+        <textarea class="input" id="description" rows="4" maxlength="1000"></textarea>
+      </div>
+      <div class="seller-form-row">
+        <div class="field">
+          <label for="price">Preço (R$)</label>
+          <input class="input" id="price" inputmode="decimal" placeholder="12,90" required>
+        </div>
+        <div class="field">
+          <label for="stock">Estoque</label>
+          <input class="input" id="stock" type="number" min="0" step="1" value="0" required>
+        </div>
+        <div class="field">
+          <label for="category">Categoria</label>
+          <select class="input" id="category" required></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="image_url">Imagem (endereço http/https)</label>
+        <input class="input" id="image_url" type="url" placeholder="https://...">
+      </div>
+      <div class="seller-actions">
+        <button class="btn btn-primary" type="submit" id="salvar">Salvar produto</button>
+        <a class="btn btn-outline" href="/lojista/painel.html">Cancelar</a>
+      </div>
+    </form>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/lojista/produto-form.js"></script>
 </body>
 </html>

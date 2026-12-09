@@ -8,21 +8,54 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/produto/produto.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
-    <h1>Produto</h1>
-    <div class="card state">
-      <p><b>Módulo 3 · Página do produto</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <div id="estado" class="state"></div>
+    <article id="produto" hidden>
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="/catalogo/">Catálogo</a> › <a id="bc-categoria" href="/catalogo/"></a>
+      </nav>
+      <div class="product-layout">
+        <img id="foto" class="product-photo" alt="">
+        <section class="product-info">
+          <h1 id="nome"></h1>
+          <p class="product-store text-muted">Vendido por <b id="loja"></b></p>
+          <p class="product-rating" id="nota"></p>
+          <p class="product-price" id="preco"></p>
+          <p id="estoque"></p>
+          <p id="descricao"></p>
+
+          <form id="compra" class="product-buy">
+            <div class="field">
+              <label for="qtd">Quantidade</label>
+              <input class="input" id="qtd" type="number" min="1" value="1" inputmode="numeric">
+            </div>
+            <button class="btn btn-primary" id="adicionar" type="submit">Adicionar ao carrinho</button>
+          </form>
+          <div id="favorito"></div>
+        </section>
+      </div>
+
+      <section class="product-section" aria-labelledby="t-aval">
+        <h2 id="t-aval">Avaliações</h2>
+        <div id="form-aval"></div>
+        <div id="lista-aval"></div>
+      </section>
+
+      <section class="product-section" id="relacionados-area" hidden aria-labelledby="t-rel">
+        <h2 id="t-rel">Outros produtos da categoria</h2>
+        <div id="relacionados" class="grid grid-products"></div>
+      </section>
+    </article>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/produto/produto.js"></script>
 </body>
 </html>

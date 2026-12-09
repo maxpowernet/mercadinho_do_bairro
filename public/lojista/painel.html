@@ -8,21 +8,27 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/componentes/layout.css">
+  <link rel="stylesheet" href="/lojista/lojista.css">
 </head>
 <body>
   <div id="app-header"></div>
   <main class="container page">
-    <h1>Meu painel</h1>
-    <div class="card state">
-      <p><b>Módulo 6 · Painel do lojista</b></p>
-      <p>Esta página está em construção. Responsável: <i>(nome do aluno)</i></p>
-      <p class="text-muted">Veja o padrão em <a href="/exemplo/">/exemplo/</a> e as instruções no MODULES.md.</p>
-    </div>
+    <nav class="seller-nav" aria-label="Painel do lojista">
+      <a href="/lojista/painel.html" aria-current="page">Meus produtos</a>
+      <a href="/lojista/pedidos.html">Pedidos recebidos</a>
+    </nav>
+    <header class="seller-head">
+      <h1>Meu painel</h1>
+      <a class="btn btn-primary" href="/lojista/produto-form.html">+ Novo produto</a>
+    </header>
+    <div id="alerta"></div>
+    <div id="lista" class="state"></div>
   </main>
   <div id="app-footer"></div>
   <script type="module">
     import { mountLayout } from '/componentes/layout.js';
     mountLayout();
   </script>
+  <script type="module" src="/lojista/painel.js"></script>
 </body>
 </html>
